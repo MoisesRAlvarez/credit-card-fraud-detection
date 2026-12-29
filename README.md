@@ -16,7 +16,7 @@ Instituto Tecnológico de las Américas (ITLA). El artículo completo está en
 experimento se replica en Python con scikit-learn en
 [`src/train.py`](src/train.py).
 
-## Resultados
+## Resultados del experimento original en Orange
 
 Muestra evaluada: **56,863 transacciones** (28,432 legítimas y 28,431
 fraudulentas). Predicciones fuera de pliegue, fraude como clase positiva:
@@ -53,9 +53,10 @@ regresión logística bajo el mismo protocolo.
   excluyó `id`; predictores `Amount` y `V1`–`V28` (anonimizados); objetivo
   `Class` (0 = legítima, 1 = fraude).
 - **Muestra:** 10 % estratificado y replicable → 56,863 registros.
-- **Preprocesamiento dentro de cada pliegue:** imputación (media / valor más
-  frecuente) y estandarización ajustadas solo con los datos de entrenamiento
-  de cada iteración, para evitar fuga de información.
+- **Preprocesamiento dentro de cada pliegue:** Orange usa la media o el
+  valor más frecuente según el tipo de variable. La réplica en Python
+  imputa los predictores numéricos con la media. Ambos ajustan la imputación
+  y la estandarización solo con los datos de entrenamiento de cada pliegue.
 - **Modelo:** Random Forest de 100 árboles, entrenamiento replicable, mínimo
   de 5 registros para intentar una división, sin balance de clases ni límite
   manual de profundidad.
